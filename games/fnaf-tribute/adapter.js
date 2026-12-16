@@ -1,8 +1,3 @@
-/* FNAF tribute adapter. Phaser 3 game (game.js, global `game`). Mouse and tap input use Phaser pointer
-   events, so touch works without changes. Pause and resume put the Phaser loop to sleep and wake it so the
-   game stops drawing and the audio clock holds while the tab is hidden or the parent page pauses. */
-(function () {
-  if (!window.UCR) return;
-  UCR.hook('pause', function () { if (window.game && game.loop) game.loop.sleep(); });
-  UCR.hook('resume', function () { if (window.game && game.loop) game.loop.wake(); });
-})();
+/* Clickteam Fusion 2.5 HTML5 runtime (global `Runtime`, canvas #MMFCanvas). The runtime handles window
+   blur and focus itself and makes no external requests, so this adapter has no hooks to wire yet. The
+   bridge (core.js) still handles mute through the AudioContext wrapper. */
